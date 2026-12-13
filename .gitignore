@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+/project-profile.json
+/인계_종료_기록.md
+/데이터흐름표.md
+/generated-docs/
