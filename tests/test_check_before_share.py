@@ -95,3 +95,11 @@ class Check(unittest.TestCase):
         hook.write_text('existing')
         self.assertNotEqual(command(*install), 0)
         self.assertEqual(hook.read_text(), 'existing')
+
+    def test_edu_system_and_extension(self):
+        self.write('bot.py', 'url = "https://sen.neis.go.kr/login"\n')
+        self.write('manifest.json', '{"host_permissions": ["<all_urls>", "https://klef.go.kr/*"]}\n')
+        items = self.run_check(1, '--strict')
+        rules = {item['rule'] for item in items}
+        self.assertIn('edu-system-automation', rules)
+        self.assertIn('extension-broad-host', rules)

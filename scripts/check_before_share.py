@@ -29,6 +29,9 @@ LITERAL = re.compile(r"""(?i)(?:api[-_]?key|access_?token|client_?secret|passwor
 ROSTER = re.compile('주민등록번호|주민번호|학번|보호자|전화번호|학생명단|학생명부|학생이름|학생성명|명렬표|연락처|studentid|roster', re.I)
 DOC = re.compile('privacy|terms|footer|consent|개인정보|처리방침|약관|푸터|동의서', re.I)
 FRONT = {'.html', '.js', '.ts', '.jsx', '.tsx', '.mjs', '.vue'}
+CODE = FRONT | {'.py'}
+EDU_SYSTEM = re.compile(r'(?i)(?:neis|klef|edufine|eduptl|neisplus)\.(?:go|or)\.kr|eduptl\.kr')
+BROAD_HOST = re.compile(r'["\'](?:<all_urls>|\*://\*/\*|https?://\*/\*)["\']')
 LIMIT = 32 * 1024 * 1024
 
 
@@ -116,6 +119,8 @@ def scan(path, data, report):
         if match:
             report('service-account', text.count('\n', 0, match.start()) + 1)
     front = ext in FRONT
+    is_code = ext in CODE or name == 'manifest.json'
+    self_or_test = path.as_posix().startswith(('scripts/check_before_share.py', 'tests/'))
     document = DOC.search(unicodedata.normalize('NFC', path.as_posix()))
     for number, line in enumerate(text.splitlines(), 1):
         for kind, pattern in PATTERNS.items():
@@ -127,6 +132,10 @@ def scan(path, data, report):
             report('frontend-credential', number)
         if front and re.search(r'https://(?:api\.(?:openai|anthropic)\.com|generativelanguage\.googleapis\.com)/', line):
             report('browser-ai-call', number, warning=True)
+        if is_code and not self_or_test and EDU_SYSTEM.search(line):
+            report('edu-system-automation', number, warning=True)
+        if name == 'manifest.json' and not self_or_test and BROAD_HOST.search(line):
+            report('extension-broad-host', number, warning=True)
         if document and '[확인 필요]' in line:
             report('unfinished-document', number, warning=True)
 
