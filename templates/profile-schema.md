@@ -11,7 +11,7 @@
 | 묶음 | 적을 내용 |
 |---|---|
 | `school` | 학교명 `name`, 담당 부서 `department`, 공용 연락처 `contact`, 학교가 공개하는 개인정보 보호책임자 정보 `privacy_officer` |
-| `app` | 앱 이름 `name`, 학생이 할 활동과 목적 `purpose`, 토큰 없는 공개 주소 `url`, 시행일 `effective_date`, 변경 안내 방법 `notice` |
+| `app` | 앱 이름 `name`, 유형 `type`(`"webapp"` 웹앱 · `"desktop"` 설치형 프로그램 · `"extension"` 크롬 등 브라우저 확장 · `"script"` Apps Script/자동화), 활동 목적 `purpose`, 토큰 없는 공개·배포 주소 `url`, 시행일 `effective_date`, 변경 안내 방법 `notice` |
 | `app.login` | 로그인 없이 사용하면 `"none"`, 참여 코드가 있으면 `"code"`, 계정으로 들어가면 `"account"`입니다. 계정 방식이면 가입 방법 `signup`과 탈퇴 방법 `withdrawal`도 적습니다. |
 | `audience` | 학년·사용자 `users`, 정규 교과 사용 여부 `regular_curriculum`, 만 14세 미만 포함 여부 `under_14`, 한 학급·학교 전체 등 사용 범위 `scope` |
 
